@@ -308,7 +308,9 @@ struct NativeShortCardView: View {
                 Spacer()
                 HStack {
                     Spacer()
-                    VStack(spacing: 30) {
+                    // Each button carries 12pt of tappable padding on every side, so the
+                    // stack's spacing/padding are 12pt smaller per side to keep icons in place.
+                    VStack(spacing: 6) {       // visible gap: 12 + 6 + 12 = 30pt
                         LikeButton(item: item, controller: controller)
                         ActionButton(assetName: "ic_share_white", label: item.shareText ?? "") {
                             controller.tapShare(item)        // backend impression (fire-and-forget)
@@ -316,8 +318,8 @@ struct NativeShortCardView: View {
                         }
                         MuteButton(isMuted: controller.isMuted) { controller.toggleMute() }
                     }
-                    .padding(.trailing, 18)
-                    .padding(.bottom, 28)   // align stack bottom with the title/time-source line
+                    .padding(.trailing, 6)   // 18pt visible (6 + 12 button padding)
+                    .padding(.bottom, 16)    // 28pt visible; align stack bottom with the title/time-source line
                 }
             }
 
@@ -503,6 +505,8 @@ struct ActionButton: View {
                         .foregroundStyle(.white)
                 }
             }
+            .padding(12)                // tap area: 23pt icon -> 47pt
+            .contentShape(Rectangle())  // makes the transparent padding tappable
         }
         .buttonStyle(.plain)
     }
@@ -531,6 +535,8 @@ struct LikeButton: View {
                         .foregroundStyle(.white)
                 }
             }
+            .padding(12)                // tap area: 23pt icon -> 47pt
+            .contentShape(Rectangle())  // makes the transparent padding tappable
         }
         .buttonStyle(.plain)
     }
@@ -547,6 +553,8 @@ struct MuteButton: View {
                 .scaledToFit()
                 .frame(width: 23, height: 23)
                 .shadow(radius: 4)
+                .padding(12)                // tap area: 23pt icon -> 47pt
+                .contentShape(Rectangle())  // makes the transparent padding tappable
         }
         .buttonStyle(.plain)
     }
